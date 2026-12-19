@@ -24,11 +24,9 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Debug APK from deepest project folder
+      - name: Build Final Debug APK (commit 3ba276d)
+        working-directory: dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app
         run: |
-          BUILD_DIR=$(find . -name "settings.gradle.kts" | awk '{ print length, $0 }' | sort -nr | head -n1 | cut -d" " -f2- | xargs dirname)
-          echo "BUILDING FROM: $BUILD_DIR"
-          cd "$BUILD_DIR"
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
 
