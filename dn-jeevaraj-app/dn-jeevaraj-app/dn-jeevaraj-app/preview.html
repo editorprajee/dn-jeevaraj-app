@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D. N. Jeevaraj — Sringeri App Preview</title>
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --saffron-dark: #D95300;
+      --saffron-soft: #FFE5D0;
+      --green: #138808;
+      --green-soft: #DFF5DD;
+      --green-dark: #0A4304;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --text: #1F2328;
+      --muted: #57606A;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1f2937, #111827);
+      padding: 16px;
+    }
+    .phone {
+      width: 390px;
+      height: 780px;
+      max-width: 100%;
+      background: var(--bg);
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      border: 8px solid #111;
+      position: relative;
+    }
+    .topbar {
+      background: var(--saffron);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--green);
+    }
+    .topbar h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .topbar p { margin: 0; font-size: 12px; opacity: 0.92; }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(255,107,0,0.28);
+    }
+    .hero-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .hero .logo { width: 58px; height: 58px; }
+    .hero h2 { margin: 0; font-size: 21px; }
+    .hero .sub { font-size: 13px; opacity: 0.92; }
+    .hero .role { font-size: 13px; font-weight: 600; margin-top: 6px; }
+    .hero .loc { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+    .hl { display: flex; gap: 8px; align-items: flex-start; margin: 7px 0; font-size: 13px; line-height: 1.4; }
+    .dot { color: var(--green); font-weight: bold; }
+    .cta {
+      display: block; width: 100%; margin-top: 10px; padding: 11px 14px;
+      background: var(--saffron-soft); color: var(--saffron-dark);
+      border: none; border-radius: 10px; font-weight: 700; font-size: 13px;
+      cursor: pointer; text-align: left;
+    }
+    .sources { background: #EEF2F5; }
+    .sources li { font-size: 12px; color: var(--muted); margin: 4px 0; }
+    .search {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 13px; margin-bottom: 10px;
+      background: #fff;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap;
+      cursor: pointer; font-weight: 500;
+    }
+    .chip.active { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+    .year-row { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; }
+    .year-badge {
+      background: var(--saffron); color: #fff; font-weight: 700; font-size: 12px;
+      padding: 4px 10px; border-radius: 8px;
+    }
+    .year-line { flex: 1; height: 1px; background: var(--border); }
+    .dev-card { cursor: pointer; }
+    .dev-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .tag {
+      background: var(--saffron-soft); color: var(--saffron-dark);
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+    }
+    .badge-ok { background: var(--green-soft); color: var(--green-dark); font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+    .badge-focus { background: #E5E7EB; color: var(--muted); font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+    .dev-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .dev-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .dev-src { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .tl-card { display: flex; gap: 10px; align-items: flex-start; }
+    .tl-year {
+      min-width: 72px; text-align: center; background: var(--saffron-soft);
+      color: var(--saffron-dark); font-weight: 700; font-size: 11px;
+      padding: 6px 6px; border-radius: 8px;
+    }
+    .nav {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 8px 0 10px; flex-shrink: 0;
+    }
+    .nav button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px;
+    }
+    .nav button.active { color: var(--saffron); }
+    .nav .icon { display: block; font-size: 18px; margin-bottom: 2px; }
+    .modal-bg {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; border-radius: 20px 20px 0 0;
+      padding: 18px 20px 24px;
+    }
+    .modal h3 { margin: 10px 0 8px; font-size: 18px; }
+    .modal p { font-size: 13.5px; line-height: 1.5; color: var(--text); }
+    .close-btn {
+      margin-top: 14px; width: 100%; padding: 10px; border-radius: 10px;
+      border: none; background: var(--saffron); color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div class="logo">
+        <svg viewBox="0 0 108 108" width="30" height="30">
+          <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M54 18 C61 32 63 45 54 64 C45 45 47 32 54 18 Z"/>
+          <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M36 28 C46 37 51 49 52 64 C39 58 32 43 36 28 Z"/>
+          <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M72 28 C76 43 69 58 56 64 C57 49 62 37 72 28 Z"/>
+          <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M18 46 C32 48 44 55 50 66 C34 69 21 60 18 46 Z"/>
+          <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M90 46 C87 60 74 69 58 66 C64 55 76 48 90 46 Z"/>
+          <path fill="#138808" d="M24 73 C38 66 49 68 54 78 C59 68 70 66 84 73 C74 83 63 86 54 83 C45 86 34 83 24 73 Z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>D. N. Jeevaraj</h1>
+        <p>Sringeri Constituency • BJP</p>
+      </div>
+    </div>
+
+    <div class="content" id="tab-profile">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="logo">
+            <svg viewBox="0 0 108 108" width="44" height="44">
+              <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M54 18 C61 32 63 45 54 64 C45 45 47 32 54 18 Z"/>
+              <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M36 28 C46 37 51 49 52 64 C39 58 32 43 36 28 Z"/>
+              <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M72 28 C76 43 69 58 56 64 C57 49 62 37 72 28 Z"/>
+              <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M18 46 C32 48 44 55 50 66 C34 69 21 60 18 46 Z"/>
+              <path fill="#FF6B00" stroke="#1B1B1B" stroke-width="2" d="M90 46 C87 60 74 69 58 66 C64 55 76 48 90 46 Z"/>
+              <path fill="#138808" d="M24 73 C38 66 49 68 54 78 C59 68 70 66 84 73 C74 83 63 86 54 83 C45 86 34 83 24 73 Z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>D. N. Jeevaraj</h2>
+            <div class="sub">Bharatiya Janata Party (BJP)</div>
+          </div>
+        </div>
+        <div class="role">MLA, Sringeri Constituency | Former Cabinet Minister</div>
+        <div class="loc">📍 Sringeri • Chikkamagaluru District, Karnataka</div>
+      </div>
+
+      <div class="stats">
+        <div class="card" style="margin:0"><div class="stat-label">Born</div><div class="stat-val">October 3, 1964</div></div>
+        <div class="card" style="margin:0"><div class="stat-label">Birthplace</div><div class="stat-val">Thirthahalli, Karnataka</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Biography</h3>
+        <p>D. N. Jeevaraj is an Indian politician from the Bharatiya Janata Party (BJP) in Karnataka. He entered mainstream electoral politics in the 1990s from Sringeri and won three consecutive Karnataka Legislative Assembly elections (2004, 2008, and 2013). In July 2012, he served as Minister of Food, Civil Supplies &amp; Consumer Affairs under Chief Minister Jagadish Shettar until May 2013. He later served as Political Secretary to the Chief Minister under B. S. Yediyurappa and Basavaraj Bommai. Following the 2023 election petition and a court-directed postal ballot recount, he was declared winner by 52 votes and took oath as MLA in 2026.</p>
+      </div>
+
+      <div class="card">
+        <h3>Key Public Roles &amp; Milestones</h3>
+        <div class="hl"><span class="dot">✔</span><span>Won Sringeri Assembly seat consecutively in 2004, 2008, and 2013</span></div>
+        <div class="hl"><span class="dot">✔</span><span>Cabinet Minister: Food, Civil Supplies &amp; Consumer Affairs (2012–2013)</span></div>
+        <div class="hl"><span class="dot">✔</span><span>Political Secretary to the Chief Minister of Karnataka (2021–2023)</span></div>
+        <div class="hl"><span class="dot">✔</span><span>Declared Sringeri MLA following High Court-directed recount (2026)</span></div>
+        <button class="cta" onclick="switchTab('works')">Explore Year-wise Development Works →</button>
+      </div>
+
+      <div class="card sources">
+        <h3>Sources &amp; Attribution</h3>
+        <ul style="margin:0; padding-left:18px">
+          <li>Wikipedia — D. N. Jeevaraj biography &amp; electoral history</li>
+          <li>MyNeta — Sringeri Assembly Constituency affidavit records</li>
+          <li>The Indian Express — 2023 petition &amp; 2026 postal ballot recount</li>
+          <li>BJP Official Website — Oath of office announcement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content hidden" id="tab-works">
+      <input class="search" id="searchInput" placeholder="Search year, road, water, governance..." oninput="renderWorks()" />
+      <div class="chips" id="chips"></div>
+      <div id="worksList"></div>
+    </div>
+
+    <div class="content hidden" id="tab-timeline">
+      <h3 style="margin:4px 0 12px; color:var(--text)">Electoral &amp; Administrative Timeline</h3>
+      <div id="timelineList"></div>
+    </div>
+
+    <div class="nav">
+      <button class="active" id="nav-profile" onclick="switchTab('profile')"><span class="icon">👤</span>Profile</button>
+      <button id="nav-works" onclick="switchTab('works')"><span class="icon">📋</span>Works</button>
+      <button id="nav-timeline" onclick="switchTab('timeline')"><span class="icon">🕒</span>Timeline</button>
+    </div>
+
+    <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div style="display:flex; gap:8px; align-items:center">
+          <span class="year-badge" id="mYear"></span>
+          <span class="tag" id="mCat"></span>
+        </div>
+        <h3 id="mTitle"></h3>
+        <p id="mDesc"></p>
+        <div class="dev-src" id="mSrc"></div>
+        <button class="close-btn" onclick="document.getElementById('modalBg').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const periods = ["All", "2004–2007", "2008–2011", "2012–2013", "2013–2017", "2018–2022", "2023–2026"];
+    let activePeriod = "All";
+
+    const works = [
+      { year: 2026, period: "2023–2026", cat: "Governance", title: "Declared MLA After Recount & Oath of Office", desc: "After court-directed recounting of postal votes placed D. N. Jeevaraj ahead by 52 votes, he was declared winner from Sringeri and took the oath of office as MLA.", src: "The Indian Express / BJP Official Website", ok: true },
+      { year: 2023, period: "2023–2026", cat: "Governance", title: "Sringeri Election Petition & Legal Review", desc: "Following the May 2023 assembly election (initial margin 201 votes), filed an election petition in the Karnataka High Court seeking postal ballot recount.", src: "The Indian Express", ok: true },
+      { year: 2021, period: "2018–2022", cat: "Administration", title: "Political Secretary to the Chief Minister", desc: "Served as Political Secretary to the Chief Minister of Karnataka (2021–2023) under B. S. Yediyurappa and Basavaraj Bommai.", src: "Wikipedia", ok: true },
+      { year: 2015, period: "2013–2017", cat: "Healthcare", title: "Healthcare & Education Support", desc: "Continued advocacy for government hospital upgrades, rural primary health centres, and educational facilities across Sringeri, Koppa, and Narasimharajapura.", src: "Public Constituency Focus Area", ok: false },
+      { year: 2013, period: "2013–2017", cat: "Governance", title: "Third Consecutive Term as Sringeri MLA", desc: "Secured a third straight victory in the Sringeri Assembly constituency in the 2013 Karnataka Legislative Assembly elections.", src: "Wikipedia / Election Records", ok: true },
+      { year: 2012, period: "2012–2013", cat: "Food & Civil Supplies", title: "Cabinet Minister (Food & Civil Supplies)", desc: "Appointed Minister of Food, Civil Supplies & Consumer Affairs under Chief Minister Jagadish Shettar (July 2012 – May 2013).", src: "Wikipedia", ok: true },
+      { year: 2009, period: "2008–2011", cat: "Water Supply", title: "Drinking Water & Civic Facilities", desc: "Ongoing legislative focus on rural drinking water supply, local civic infrastructure, and healthcare access in Sringeri taluk.", src: "Public Constituency Focus Area", ok: false },
+      { year: 2008, period: "2008–2011", cat: "Governance", title: "Second Consecutive Term as Sringeri MLA", desc: "Retained the Sringeri Assembly seat in the 2008 Karnataka Legislative Assembly election.", src: "Wikipedia / Election Records", ok: true },
+      { year: 2005, period: "2004–2007", cat: "Roads & Bridges", title: "Rural Roads & Connectivity Focus", desc: "Prioritized road maintenance and bridge connectivity across Malnad stretches of Sringeri constituency.", src: "Public Constituency Focus Area", ok: false },
+      { year: 2004, period: "2004–2007", cat: "Governance", title: "First Legislative Term — Sringeri Representation", desc: "Elected MLA from Sringeri for the first time, defeating sitting Congress MLA D. B. Chandregowda by 18,221 votes.", src: "Wikipedia / Election Records", ok: true }
+    ];
+
+    const timeline = [
+      { y: "1994", h: "First Assembly Contest", d: "Contested from Sringeri; finished behind H. G. Govinda Gowda (Janata Dal).", s: "Wikipedia" },
+      { y: "1999", h: "Second Assembly Contest", d: "Contested from Sringeri; finished behind D. B. Chandregowda (INC).", s: "Wikipedia" },
+      { y: "2004", h: "First MLA Victory", d: "Defeated sitting Congress MLA D. B. Chandregowda by 18,221 votes.", s: "Wikipedia" },
+      { y: "2008", h: "Re-elected (2nd Term)", d: "Retained Sringeri Assembly constituency for a second consecutive term.", s: "Wikipedia" },
+      { y: "2012–13", h: "Cabinet Minister", d: "Food, Civil Supplies & Consumer Affairs under CM Jagadish Shettar.", s: "Wikipedia" },
+      { y: "2013", h: "Re-elected (3rd Term)", d: "Won third consecutive term representing Sringeri.", s: "Wikipedia" },
+      { y: "2018", h: "Close Contest", d: "Narrowly lost Sringeri to T. D. Rajegowda (INC) by 1,989 votes.", s: "Wikipedia" },
+      { y: "2021–23", h: "Political Secretary to CM", d: "Served under Chief Ministers B. S. Yediyurappa and Basavaraj Bommai.", s: "Wikipedia" },
+      { y: "2023–26", h: "Recount & Return to Assembly", d: "Declared winner by 52 votes after High Court-ordered recount and took oath.", s: "The Indian Express / BJP" }
+    ];
+
+    function switchTab(name) {
+      ["profile", "works", "timeline"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+        document.getElementById("nav-" + t).classList.toggle("active", t === name);
+      });
+    }
+
+    function renderChips() {
+      document.getElementById("chips").innerHTML = periods.map(p =>
+        `<button class="chip ${p === activePeriod ? "active" : ""}" onclick="activePeriod='${p}'; renderChips(); renderWorks();">${p}</button>`
+      ).join("");
+    }
+
+    function renderWorks() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const list = works.filter(w =>
+        (activePeriod === "All" || w.period === activePeriod) &&
+        (!q || w.title.toLowerCase().includes(q) || w.cat.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || String(w.year).includes(q))
+      );
+      const grouped = {};
+      list.forEach(w => { (grouped[w.year] = grouped[w.year] || []).push(w); });
+      const html = Object.keys(grouped).sort((a,b) => b - a).map(y =>
+        `<div class="year-row"><span class="year-badge">${y}</span><div class="year-line"></div></div>` +
+        grouped[y].map(w => `
+          <div class="card dev-card" onclick='openModal(${JSON.stringify(w).replace(/'/g, "&apos;")})'>
+            <div class="dev-meta">
+              <span class="tag">${w.cat}</span>
+              <span class="${w.ok ? "badge-ok" : "badge-focus"}">${w.ok ? "Public Record" : "Focus Area"}</span>
+            </div>
+            <div class="dev-title">${w.title}</div>
+            <div class="dev-desc">${w.desc}</div>
+            <div class="dev-src">Source: ${w.src}</div>
+          </div>
+        `).join("")
+      ).join("") || `<p style="text-align:center;color:#666;padding:24px">No matching entries.</p>`;
+      document.getElementById("worksList").innerHTML = html;
+    }
+
+    function openModal(w) {
+      document.getElementById("mYear").textContent = w.year;
+      document.getElementById("mCat").textContent = w.cat;
+      document.getElementById("mTitle").textContent = w.title;
+      document.getElementById("mDesc").textContent = w.desc;
+      document.getElementById("mSrc").textContent = "Source: " + w.src;
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "modalBg") document.getElementById("modalBg").classList.remove("open");
+    }
+
+    document.getElementById("timelineList").innerHTML = timeline.map(t => `
+      <div class="card tl-card">
+        <div class="tl-year">${t.y}</div>
+        <div>
+          <div class="dev-title">${t.h}</div>
+          <div class="dev-desc">${t.d}</div>
+          <div class="dev-src">Source: ${t.s}</div>
+        </div>
+      </div>
+    `).join("");
+
+    renderChips();
+    renderWorks();
+  </script>
+</body>
+</html>
