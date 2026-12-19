@@ -24,16 +24,10 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Detect latest project folder and build Debug APK
+      - name: Build Debug APK from deepest project folder
         run: |
-          if [ -f "dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app/settings.gradle.kts" ]; then
-            BUILD_DIR="dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app"
-          elif [ -f "dn-jeevaraj-app/dn-jeevaraj-app/settings.gradle.kts" ]; then
-            BUILD_DIR="dn-jeevaraj-app/dn-jeevaraj-app"
-          else
-            BUILD_DIR="dn-jeevaraj-app"
-          fi
-          echo "Building from: $BUILD_DIR"
+          BUILD_DIR=$(find . -name "settings.gradle.kts" | awk '{ print length, $0 }' | sort -nr | head -n1 | cut -d" " -f2- | xargs dirname)
+          echo "BUILDING FROM: $BUILD_DIR"
           cd "$BUILD_DIR"
           gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
