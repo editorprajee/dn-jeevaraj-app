@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle white circular badge behind the lotus -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,18a32,32 0 1,0 0.01,0z" />
+    <!-- Outer green lotus ring -->
+    <path
+        android:fillColor="#138808"
+        android:pathData="M54,18a32,32 0 1,0 0.01,0z M54,21a29,29 0 1,1 -0.01,0z" />
+
+    <!-- Stylized BJP Lotus emblem -->
+    <!-- Center petal -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M54,28 C58.5,36 60,44 54,56 C48,44 49.5,36 54,28 Z" />
+    <!-- Inner center petal highlight -->
+    <path
+        android:fillColor="#FF6B00"
+        android:pathData="M54,32 C56.6,38 57.4,44.5 54,52.5 C50.6,44.5 51.4,38 54,32 Z" />
+
+    <!-- Left inner petal -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M43,34 C48,39 51,46 52,56 C44,52 40.5,43 43,34 Z" />
+    <path
+        android:fillColor="#FF6B00"
+        android:pathData="M44.6,37.8 C47.8,41.6 49.5,46.8 50.2,53.2 C45.2,50 43.2,43.8 44.6,37.8 Z" />
+
+    <!-- Right inner petal -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M65,34 C67.5,43 64,52 56,56 C57,46 60,39 65,34 Z" />
+    <path
+        android:fillColor="#FF6B00"
+        android:pathData="M63.4,37.8 C64.8,43.8 62.8,50 57.8,53.2 C58.5,46.8 60.2,41.6 63.4,37.8 Z" />
+
+    <!-- Left outer petal -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M31,45 C39,46 46,50 51,57 C41,59 33,54 31,45 Z" />
+    <path
+        android:fillColor="#FF6B00"
+        android:pathData="M34.2,47.4 C39.8,48.2 44.6,51.2 48.2,55.8 C41.2,56.6 35.8,53.2 34.2,47.4 Z" />
+
+    <!-- Right outer petal -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M77,45 C75,54 67,59 57,57 C62,50 69,46 77,45 Z" />
+    <path
+        android:fillColor="#FF6B00"
+        android:pathData="M73.8,47.4 C72.2,53.2 66.8,56.6 59.8,55.8 C63.4,51.2 68.2,48.2 73.8,47.4 Z" />
+
+    <!-- Lotus base leaves -->
+    <path
+        android:fillColor="#138808"
+        android:pathData="M33,62 C41,58 49,59 54,65 C59,59 67,58 75,62 C69,68 61,70 54,68 C47,70 39,68 33,62 Z" />
+    <!-- Stem -->
+    <path
+        android:fillColor="#138808"
+        android:pathData="M52.5,67 L55.5,67 L55.5,73 L52.5,73 Z" />
+</vector>

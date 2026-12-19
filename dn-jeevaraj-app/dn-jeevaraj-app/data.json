@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "social": {
+    "facebook": "https://www.facebook.com/search/top?q=DN%20Jeevaraj",
+    "instagram": "https://www.instagram.com/explore/tags/dnjeevaraj/",
+    "x": "https://x.com/search?q=DN%20Jeevaraj",
+    "youtube": "https://www.youtube.com/results?search_query=DN%20Jeevaraj%20Sringeri"
+  },
+  "developments": [
+    {
+      "id": "dev-2026",
+      "year": 2026,
+      "periodLabel": "2023–2026",
+      "titleEn": "Declared MLA After Recount & Oath of Office",
+      "titleKn": "ಮರು ಎಣಿಕೆಯ ನಂತರ ಶಾಸಕರಾಗಿ ಘೋಷಣೆ ಮತ್ತು ಪ್ರಮಾಣ ವಚನ",
+      "categoryEn": "Governance",
+      "categoryKn": "ಆಡಳಿತ",
+      "descriptionEn": "After court-directed recounting of postal votes revealed tallies placing D. N. Jeevaraj ahead by 52 votes, he was declared winner from Sringeri and took the oath of office as MLA.",
+      "descriptionKn": "ನ್ಯಾಯಾಲಯದ ಆದೇಶದಂತೆ ನಡೆದ ಅಂಚೆ ಮತಗಳ ಮರು ಎಣಿಕೆಯಲ್ಲಿ 52 ಮತಗಳ ಮುನ್ನಡೆಯೊಂದಿಗೆ ವಿಜೇತರಾಗಿ ಘೋಷಿಸಲ್ಪಟ್ಟು ಶೃಂಗೇರಿ ಶಾಸಕರಾಗಿ ಪ್ರಮಾಣ ವಚನ ಸ್ವೀಕರಿಸಿದರು.",
+      "sourceEn": "The Indian Express / BJP Official Website",
+      "sourceKn": "ದಿ ಇಂಡಿಯನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್ / ಬಿಜೆಪಿ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2023",
+      "year": 2023,
+      "periodLabel": "2023–2026",
+      "titleEn": "Sringeri Election Petition & Legal Review",
+      "titleKn": "ಶೃಂಗೇರಿ ಚುನಾವಣಾ ಅರ್ಜಿ ಮತ್ತು ಕಾನೂನು ಪರಿಶೀಲನೆ",
+      "categoryEn": "Governance",
+      "categoryKn": "ಆಡಳಿತ",
+      "descriptionEn": "Following the May 2023 assembly election where the initial margin was 201 votes, filed an election petition in the Karnataka High Court seeking re-verification and recount of postal ballots.",
+      "descriptionKn": "ಮೇ 2023ರ ವಿಧಾನಸಭಾ ಚುನಾವಣೆಯಲ್ಲಿ ಆರಂಭಿಕ 201 ಮತಗಳ ಅಂತರದ ನಂತರ, ಅಂಚೆ ಮತಗಳ ಮರು ಪರಿಶೀಲನೆ ಮತ್ತು ಮರು ಎಣಿಕೆಗಾಗಿ ಕರ್ನಾಟಕ ಹೈಕೋರ್ಟ್‌ನಲ್ಲಿ ಚುನಾವಣಾ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದರು.",
+      "sourceEn": "The Indian Express",
+      "sourceKn": "ದಿ ಇಂಡಿಯನ್ ಎಕ್ಸ್‌ಪ್ರೆಸ್",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2021",
+      "year": 2021,
+      "periodLabel": "2018–2022",
+      "titleEn": "Political Secretary to the Chief Minister",
+      "titleKn": "ಮುಖ್ಯಮಂತ್ರಿಗಳ ರಾಜಕೀಯ ಕಾರ್ಯದರ್ಶಿ",
+      "categoryEn": "Administration",
+      "categoryKn": "ಆಡಳಿತ ಸೇವೆ",
+      "descriptionEn": "Served as Political Secretary to the Chief Minister of Karnataka (2021–2023) under Chief Ministers B. S. Yediyurappa and Basavaraj Bommai.",
+      "descriptionKn": "ಬಿ. ಎಸ್. ಯಡಿಯೂರಪ್ಪ ಮತ್ತು ಬಸವರಾಜ ಬೊಮ್ಮಾಯಿ ಅವರ ಅವಧಿಯಲ್ಲಿ (2021–2023) ಕರ್ನಾಟಕ ಮುಖ್ಯಮಂತ್ರಿಗಳ ರಾಜಕೀಯ ಕಾರ್ಯದರ್ಶಿಯಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸಿದರು.",
+      "sourceEn": "Wikipedia",
+      "sourceKn": "ವಿಕಿಪೀಡಿಯಾ",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2013",
+      "year": 2013,
+      "periodLabel": "2013–2017",
+      "titleEn": "Third Consecutive Term as Sringeri MLA",
+      "titleKn": "ಸತತ ಮೂರನೇ ಬಾರಿ ಶೃಂಗೇರಿ ಶಾಸಕರಾಗಿ ಆಯ್ಕೆ",
+      "categoryEn": "Governance",
+      "categoryKn": "ಆಡಳಿತ",
+      "descriptionEn": "Secured a third straight victory in the Sringeri Assembly constituency in the 2013 Karnataka Legislative Assembly elections.",
+      "descriptionKn": "2013ರ ಕರ್ನಾಟಕ ವಿಧಾನಸಭಾ ಚುನಾವಣೆಯಲ್ಲಿ ಶೃಂಗೇರಿ ಕ್ಷೇತ್ರದಿಂದ ಸತತ ಮೂರನೇ ಬಾರಿ ಜಯಗಳಿಸಿದರು.",
+      "sourceEn": "Wikipedia / Election Records",
+      "sourceKn": "ವಿಕಿಪೀಡಿಯಾ / ಚುನಾವಣಾ ದಾಖಲೆಗಳು",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2012",
+      "year": 2012,
+      "periodLabel": "2012–2013",
+      "titleEn": "Inducted as Cabinet Minister (Food & Civil Supplies)",
+      "titleKn": "ಸಂಪುಟ ಸಚಿವರಾಗಿ ನೇಮಕ (ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು)",
+      "categoryEn": "Food & Civil Supplies",
+      "categoryKn": "ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು",
+      "descriptionEn": "Appointed Minister of Food, Civil Supplies & Consumer Affairs under Chief Minister Jagadish Shettar (July 2012 – May 2013).",
+      "descriptionKn": "ಜುಲೈ 2012ರಿಂದ ಮೇ 2013ರವರೆಗೆ ಮುಖ್ಯಮಂತ್ರಿ ಜಗದೀಶ್ ಶೆಟ್ಟರ್ ಅವರ ಸಂಪುಟದಲ್ಲಿ ಆಹಾರ, ನಾಗರಿಕ ಸರಬರಾಜು ಮತ್ತು ಗ್ರಾಹಕ ವ್ಯವಹಾರಗಳ ಸಚಿವರಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸಿದರು.",
+      "sourceEn": "Wikipedia",
+      "sourceKn": "ವಿಕಿಪೀಡಿಯಾ",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2008",
+      "year": 2008,
+      "periodLabel": "2008–2011",
+      "titleEn": "Second Consecutive Term as Sringeri MLA",
+      "titleKn": "ಸತತ ಎರಡನೇ ಬಾರಿ ಶೃಂಗೇರಿ ಶಾಸಕರಾಗಿ ಆಯ್ಕೆ",
+      "categoryEn": "Governance",
+      "categoryKn": "ಆಡಳಿತ",
+      "descriptionEn": "Retained the Sringeri Assembly seat in the 2008 Karnataka Legislative Assembly election.",
+      "descriptionKn": "2008ರ ಕರ್ನಾಟಕ ವಿಧಾನಸಭಾ ಚುನಾವಣೆಯಲ್ಲಿ ಶೃಂಗೇರಿ ಕ್ಷೇತ್ರವನ್ನು ಉಳಿಸಿಕೊಂಡು, ಸತತ ಎರಡನೇ ಅವಧಿಗೆ ಆಯ್ಕೆಯಾದರು.",
+      "sourceEn": "Wikipedia / Election Records",
+      "sourceKn": "ವಿಕಿಪೀಡಿಯಾ / ಚುನಾವಣಾ ದಾಖಲೆಗಳು",
+      "isVerifiedPublicRecord": true
+    },
+    {
+      "id": "dev-2004",
+      "year": 2004,
+      "periodLabel": "2004–2007",
+      "titleEn": "First Legislative Term — Sringeri Representation",
+      "titleKn": "ಮೊದಲ ಶಾಸಕ ಅವಧಿ — ಶೃಂಗೇರಿ ಪ್ರಾತಿನಿಧ್ಯ",
+      "categoryEn": "Governance",
+      "categoryKn": "ಆಡಳಿತ",
+      "descriptionEn": "Elected MLA from Sringeri for the first time, defeating sitting Congress MLA D. B. Chandregowda by 18,221 votes.",
+      "descriptionKn": "ಹಾಲಿ ಕಾಂಗ್ರೆಸ್ ಶಾಸಕ ಡಿ. ಬಿ. ಚಂದ್ರೇಗೌಡ ಅವರನ್ನು 18,221 ಮತಗಳಿಂದ ಪರಾಭವಗೊಳಿಸಿ ಮೊದಲ ಬಾರಿಗೆ ಶೃಂಗೇರಿ ಶಾಸಕರಾಗಿ ಆಯ್ಕೆಯಾದರು.",
+      "sourceEn": "Wikipedia / Election Records",
+      "sourceKn": "ವಿಕಿಪೀಡಿಯಾ / ಚುನಾವಣಾ ದಾಖಲೆಗಳು",
+      "isVerifiedPublicRecord": true
+    }
+  ]
+}
