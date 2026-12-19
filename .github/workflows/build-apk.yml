@@ -24,12 +24,22 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Debug APK from latest nested upload
-        working-directory: dn-jeevaraj-app/dn-jeevaraj-app
-        run: gradle assembleDebug --no-daemon
+      - name: Detect latest project folder and build Debug APK
+        run: |
+          if [ -f "dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app/settings.gradle.kts" ]; then
+            BUILD_DIR="dn-jeevaraj-app/dn-jeevaraj-app/dn-jeevaraj-app"
+          elif [ -f "dn-jeevaraj-app/dn-jeevaraj-app/settings.gradle.kts" ]; then
+            BUILD_DIR="dn-jeevaraj-app/dn-jeevaraj-app"
+          else
+            BUILD_DIR="dn-jeevaraj-app"
+          fi
+          echo "Building from: $BUILD_DIR"
+          cd "$BUILD_DIR"
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/app-debug.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: dn-jeevaraj-sringeri-apk
-          path: dn-jeevaraj-app/dn-jeevaraj-app/app/build/outputs/apk/debug/app-debug.apk
+          path: app-debug.apk
